@@ -1,0 +1,33 @@
+name: Something's broken
+description: Tracer isn't doing what it should.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what did you see instead?
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where?
+      options:
+        - Loading a photo
+        - The stencil settings
+        - Printing
+        - Downloading the PNG
+        - Installing it on a phone or tablet
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: The photo and settings
+      description: Describe the photo (or attach one you own) and list the settings you used. Remove anything private first.
+  - type: input
+    id: setup
+    attributes:
+      label: Browser, device or system
+      placeholder: e.g. Chrome on Windows, Safari on iPhone

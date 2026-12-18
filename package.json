@@ -1,0 +1,32 @@
+{
+  "name": "tracer",
+  "version": "1.0.0",
+  "description": "Turn a reference photo into a clean tattoo stencil in your browser, printed at the size you need.",
+  "type": "module",
+  "license": "AGPL-3.0-only",
+  "private": true,
+  "author": "Aman Dudeja (https://amandudeja.com)",
+  "homepage": "https://github.com/amancollective/tracer",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/amancollective/tracer.git"
+  },
+  "bugs": {
+    "url": "https://github.com/amancollective/tracer/issues"
+  },
+  "keywords": [
+    "tattoo",
+    "stencil",
+    "line-art",
+    "image-processing",
+    "tattoo-artist",
+    "privacy"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "test": "node --test"
+  }
+}

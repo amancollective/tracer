@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tracer: photo to tattoo stencil</title>
+  <meta name="description" content="Turn a reference photo into a clean tattoo stencil and print it at its true size. Free, and it runs in your browser.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="app.css">
+  <style id="page-size">@page { size: A4 portrait; margin: 10mm; }</style>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <div class="screen">
+    <header class="top">
+      <img src="logo.svg" alt="Tracer" class="logo" width="160" height="48">
+      <p class="tag">From reference photo to clean stencil in a minute.</p>
+    </header>
+
+    <main class="work">
+      <aside class="panel" aria-label="Stencil settings">
+        <section>
+          <input type="file" id="pick" accept="image/*" hidden>
+          <button type="button" class="btn" id="choose">Choose a photo</button>
+          <p class="hint">Or drop one on the picture, or paste it with Ctrl+V (⌘V on a Mac). It stays on this device.</p>
+        </section>
+
+        <fieldset class="styles">
+          <legend>Style</legend>
+          <label><input type="radio" name="style" value="lines" checked> Lines</label>
+          <label><input type="radio" name="style" value="solid"> Solid</label>
+          <label><input type="radio" name="style" value="shade"> Lines and shading</label>
+        </fieldset>
+
+        <section class="sliders">
+          <label class="slider" data-for="lines shade">Detail <input type="range" id="detail" min="0" max="1" step="0.01" value="0.5"></label>
+          <label class="slider" data-for="solid shade">Darkness <input type="range" id="darkness" min="0" max="1" step="0.01" value="0.4"></label>
+          <label class="slider">Line weight <input type="range" id="weight" min="-2" max="4" step="1" value="0"></label>
+          <label class="slider">Smooth the photo <input type="range" id="smooth" min="0" max="1" step="0.01" value="0.3"></label>
+          <label class="slider">Remove specks <input type="range" id="clean" min="0" max="1" step="0.01" value="0.4"></label>
+          <details>
+            <summary>Light and contrast</summary>
+            <label class="slider">Brightness <input type="range" id="brightness" min="-0.5" max="0.5" step="0.01" value="0"></label>
+            <label class="slider">Contrast <input type="range" id="contrast" min="-0.5" max="0.9" step="0.01" value="0"></label>
+          </details>
+          <label class="check"><input type="checkbox" id="mirror"> Mirror it (for thermal paper or hand transfer)</label>
+          <button type="button" class="link" id="reset">Reset settings</button>
+        </section>
+
+        <section class="size">
+          <h2>Print size</h2>
+          <div class="size-row">
+            <label>Width <input type="number" id="width" min="1" max="100" step="0.1" value="10"></label>
+            <select id="unit" aria-label="Unit"><option value="cm">cm</option><option value="in">inches</option></select>
+            <select id="paper" aria-label="Paper"><option value="a4">A4</option><option value="letter">US Letter</option><option value="a5">A5</option></select>
+          </div>
+          <p class="measure" id="measure"></p>
+          <div class="actions">
+            <button type="button" class="btn" id="print" disabled>Print at true size</button>
+            <button type="button" class="btn ghost" id="png" disabled>Download PNG</button>
+            <button type="button" class="btn ghost" id="png-clear" disabled>PNG with clear background</button>
+          </div>
+        </section>
+      </aside>
+
+      <section class="stage" id="stage" aria-label="Preview">
+        <div class="view" role="radiogroup" aria-label="Show">
+          <label><input type="radio" name="view" value="stencil" checked> Stencil</label>
+          <label><input type="radio" name="view" value="photo"> Photo</label>
+          <label><input type="radio" name="view" value="both"> Side by side</label>
+        </div>
+        <div class="canvases" id="canvases">
+          <canvas id="photo" aria-label="Your photo"></canvas>
+          <canvas id="stencil" aria-label="The stencil"></canvas>
+          <div class="empty" id="empty">
+            <p><b>Drop a photo here</b></p>
+            <p>A clear, well-lit picture with one subject works best.</p>
+            <button type="button" class="link" id="sample">Try it with a sample drawing</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p>Tracer is free and open source. <a href="https://github.com/amancollective/tracer">Source code</a> · <a href="https://amandudeja.com">Help setting it up for your studio</a></p>
+    </footer>
+  </div>
+
+  <div class="print" id="print-area" aria-hidden="true">
+    <img id="print-img" alt="">
+    <div class="ruler"><span></span><p>This line should measure 5 cm. If it doesn't, turn off "Fit to page" or "Scale" in the print settings.</p></div>
+  </div>
+</body>
+</html>
